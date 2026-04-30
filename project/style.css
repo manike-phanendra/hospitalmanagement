@@ -1,0 +1,199 @@
+ body,html {
+    height: 100%;
+    margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+  }
+  .hidden { display: none; }
+  /* Background container for login page */
+  #backgroundContent {
+    position: fixed;
+    top: 0; left:0; right: 0; bottom:0;
+    overflow: auto;
+    filter: blur(8px);
+    -webkit-filter: blur(8px);
+    user-select: none;
+  }
+  /* Login page overlay */
+  #loginPage {
+    position: fixed;
+    top: 0; left:0; right:0; bottom:0;
+    background: rgba(255,255,255,0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+  }
+  #loginFormContainer {
+    background: #fff;
+    padding: 40px 48px;
+    border-radius: 14px;
+    box-shadow: 0 0 18px rgba(0,0,0,0.16);
+    width: 320px;
+    max-width: 90vw;
+  }
+  #loginFormContainer h2 {
+    margin-top: 0;
+    margin-bottom: 22px;
+    color: #284a8d;
+    text-align: center;
+    font-weight: 700;
+  }
+  #loginFormContainer label {
+    font-weight: 600;
+    font-size: 1em;
+    color: #244a92;
+    display: block;
+    margin-bottom: 6px;
+  }
+  #loginFormContainer input {
+    width: 100%;
+    padding: 9px 12px;
+    font-size: 1em;
+    border-radius: 6px;
+    border: 1px solid #bbd2ec;
+    margin-bottom: 18px;
+    box-sizing: border-box;
+  }
+  #loginFormContainer button {
+    width: 100%;
+    background: linear-gradient(90deg,#32aaff,#3976e4);
+    border: none;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.1em;
+    padding: 12px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  #loginFormContainer button:hover {
+    background: linear-gradient(90deg,#1d6ee0,#2656c2);
+  }
+
+  /* Hospital Management Page Styles */
+  #hospitalPage {
+    display: none;
+    height: 100vh;
+    overflow-y: auto;
+    background: linear-gradient(135deg, #d9e4f5, #f2f6fc);
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(90deg,#0883ee 0%,#2e6bac 50%,#a4b17d 100%);
+    color: #fff; padding: 20px 30px; position: sticky; top: 0; z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  }
+  .logo {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .logo img {
+    height: 50px; border-radius: 50%; box-shadow: 0 0 5px #888;
+  }
+  .header-buttons {
+    display: flex; gap: 15px; align-items: center;
+  }
+  button.nav-btn {
+    padding: 8px 20px; border: none; border-radius: 7px; cursor: pointer;
+    background: linear-gradient(90deg,#ffe259,#ffa751);
+    color: #263074; font-weight: 600; font-size: 1.08em;
+    box-shadow: 0 2px 8px #3F51B555;
+    transition: background 0.2s ease;
+  }
+  button.nav-btn.active { background: linear-gradient(90deg,#ffb347,#ffcc33); outline: 2px solid #fff; }
+  button.nav-btn:hover { filter: brightness(1.1) saturate(1.1); }
+  /* Removed blink class from Hospitals */
+  button.nav-btn.blinking {
+    background: linear-gradient(90deg,#e9340f,#b6251b,#cfa267);
+    color: #fff; font-weight: 700;
+    animation: blink 1s infinite; box-shadow: 0 2px 18px #4c39ff38;
+  }
+  @keyframes blink {0%,100%{opacity:1;}50%{opacity:.35;}}
+
+  main {
+    max-width: 1200px; margin: 30px auto; padding: 24px; background: #fff;
+    border-radius: 16px; box-shadow: 0 0 16px rgba(0,0,0,0.1);
+  }
+  section { margin-bottom: 40px; }
+  .hospital-title {
+    font-size: 2em; font-weight: 700; margin-bottom: 20px; color: #2155cd;
+  }
+  .hospital-list {
+    display: flex; gap: 24px; flex-wrap: wrap; justify-content: center;
+  }
+  .hospital-card {
+    background: linear-gradient(to top, #e9f3fb,#f6fcff);
+    box-shadow: 0 2px 12px #c1d5fa; border-radius: 14px;
+    width: 280px; overflow: hidden; transition: box-shadow 0.3s, transform 0.3s;
+  }
+  .hospital-card:hover {
+    box-shadow: 0 8px 30px #a0b6efcc;
+    transform: translateY(-6px);
+  }
+  .hospital-card img {
+    width: 100%; height: 160px; object-fit: cover;
+    border-radius: 14px 14px 0 0;
+  }
+  .hospital-info {
+    padding: 14px 18px;
+  }
+  .hospital-info h3 {
+    margin: 0 0 8px 0; font-size: 1.3em; color: #244a98;
+  }
+  .hospital-info p {
+    margin: 0; font-size: 0.94em; color: #4672c4;
+  }
+
+  .doctor-gallery {
+    display: flex; gap: 30px; flex-wrap: wrap; justify-content: center;
+  }
+  .doctor-card {
+    width: 220px; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 2px 12px rgba(33,85,205,0.07);
+    background: #f0f6ff; cursor: pointer; transition: transform 0.3s;
+    position: relative; z-index: 1;
+  }
+  .doctor-card img {
+    width: 100%; height: 160px; object-fit: cover;
+  }
+  .doctor-info {
+    padding: 12px;
+  }
+  .doctor-info h4 {
+    margin: 5px 0 6px 0; color:#2155cd;
+  }
+  .doctor-info span {
+    font-size: 0.93em; color: #29488b;
+  }
+  .doctor-card.zoomed {
+    position: absolute; top: 30px; left: 50%;
+    transform: translateX(-50%) scale(1.35);
+    width: 355px; background: #f3fbff;
+    box-shadow: 0 6px 28px #bccffa; border-radius: 18px;
+    z-index: 25;
+  }
+  .doctor-card.zoomed img {
+    height: 200px; border-radius: 16px; box-shadow: 0 2px 20px #a8cfff;
+  }
+
+  .emergency-section-info {
+    font-size: 1.1em;
+    line-height: 1.4;
+    color: #800000;
+    margin-bottom: 20px;
+  }
+  .emergency-image {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px #fdeaea;
+  }
+
+
+  /* Responsive adjustments */
+  @media (max-width: 450px) {
+    .hospital-list, .doctor-gallery {
+      flex-direction: column;
+      align-items: center;
+    }
+    main { padding: 16px; }
+  }

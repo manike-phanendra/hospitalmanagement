@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Login | Hospital Management</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Background content shown (blurred) behind login -->
+<div id="backgroundContent">
+  <!-- Replicates the main hospital page content for blurred background -->
+  <header>
+    <div class="logo">
+      <img src="https://i.imgur.com/hKlpGks.png" alt="Hospital Logo" />
+      <span style="font-size: 1.6em; font-weight: 600">Vadlamudi Hospitals</span>
+    </div>
+    <div class="header-buttons">
+      <button class="nav-btn active">Hom</button>
+      <button class="nav-btn">Hospitals</button>
+      <button class="nav-btn blinking">Emergency</button>
+    </div>
+  </header>
+  <main>
+    <section>
+      <h1 style="color:#2155cd;margin-bottom:8px;">Welcome to Hospital Management Portal</h1>
+      <p>
+        Find quality hospitals, connect with top doctors, and manage your medical records securely near Vadlamudi.<br />
+        Browse nearby hospitals, view profiles, and consult experts for any emergencies, 24/7.
+      </p>
+      <img src="https://i.imgur.com/sr6OYiY.jpg" alt="Hospital" style="width:100%;max-width:700px;border-radius:12px;box-shadow:0 2px 16px #c5dafc;margin-top:18px;display:block;">
+    </section>
+  </main>
+</div>
+
+<!-- Login page overlay & form -->
+<div id="loginPage">
+  <div id="loginFormContainer">
+    <h2>Login to Hospital Management</h2>
+    <form id="loginForm">
+      <label for="loginName">Name</label>
+      <input id="loginName" type="text" required placeholder="Enter your name" />
+      <label for="loginMobile">Mobile Number</label>
+      <input id="loginMobile" type="tel" required placeholder="Enter mobile number" />
+      <button type="submit">Login</button>
+    </form>
+  </div>
+</div>
+
+<!-- Hospital Management main page (hidden until login) -->
+<div id="hospitalPage" class="hidden">
+  <header>
+    <div class="logo">
+      <img src="https://imgs.search.brave.com/Z6tcymQAsQ4QDY5VcJ0IGI-0vs9l9JA4D3Wo6aqigP0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG4u/dmVjdG9yc3RvY2su/Y29tL2kvNTAwcC8y/MS8xNi9tZWRpY2Fs/LWxvZ28tc3ltYm9s/LXNldC12ZWN0b3It/NDA0MzIxMTYuanBn" alt="Hospital Logo" />
+      <span style="font-size: 1.6em; font-weight: 600">ANDHRA PRADESH HOSPITALS</span>
+    </div>
+    <div class="header-buttons">
+      <button class="nav-btn active" id="homeBtnHM">Home</button>
+      <button class="nav-btn" id="hospitalsBtnHM">Hospitals</button>
+      <button class="nav-btn blinking" id="emergencyBtnHM">Emergency</button>
+    </div>
+  </header>
+  <main>
+    <section id="home-section" class="active">
+      <h1 style="color:#2155cd;margin-bottom:8px;">Welcome to Hospital Management Portal</h1>
+      <p>
+        Find quality hospitals, connect with top doctors, and manage your medical records securely near Vadlamudi.<br />
+        Browse nearby hospitals, view profiles, and consult experts for any emergencies, 24/7.
+      </p>
+      <img src="https://imgs.search.brave.com/QItpyzMbU1FchT4YY_Hk9omBY_uEFIE4p8-eT_DhHJ8/rs:fit:0:180:1:0/g:ce/aHR0cHM6Ly9wYXJr/aG9zcGl0YWwuaW4v/c3RvcmFnZS9hcHAv/cHVibGljL2ltYWdl/cy9kZWxoaS53ZWJw" alt="Hospital" style="width:100%;max-width:700px;border-radius:12px;box-shadow:0 2px 16px #c5dafc;margin-top:18px;display:block;">
+    </section>
+
+    <section id="hospitals-section" style="display:none;">
+      <div class="hospital-section">
+        <div class="hospital-title">Best Hospitals Near You</div>
+        <div class="hospital-list">
+          <div class="hospital-card">
+            <img src="https://imgs.search.brave.com/aukhp4ie7hQsoRgOCs_ecSMoj6_AdGN3B07l0xPXDSo/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMTQ4/MzA2Njk2OS92ZWN0/b3IvY3Jvc3Mtb2Yt/aGVhbHRoLWJlY29t/aW5nLWEtZG9jdG9y/LWVtZXJnZW5jeS1u/ZWVkcy5qcGc_cz02/MTJ4NjEyJnc9MCZr/PTIwJmM9ajIwdG5k/SlJJaDZmcU9CcTBY/MXFmZGFfc25oZEFf/U0lKRWppN1dTT0lr/ST0" alt="Apollo Hospitals" />
+            <div class="hospital-info">
+              <h3>Apollo Hospitals</h3>
+              <p>Speciality: Multispeciality, Cardiology, Neurology</p>
+              <p>Contact: +91 12345 67890</p>
+            </div>
+          </div>
+          <div class="hospital-card">
+            <img src="https://images.unsplash.com/photo-1575586513844-942de6d62063" alt="Fortis Healthcare" />
+            <div class="hospital-info">
+              <h3>Fortis Healthcare</h3>
+              <p>Speciality: Cardiac, Orthopedics, Oncology</p>
+              <p>Contact: +91 98765 43210</p>
+            </div>
+          </div>
+          <div class="hospital-card">
+            <img src="https://images.unsplash.com/photo-1549924231-f129b911e442" alt="Max Super Speciality Hospital" />
+            <div class="hospital-info">
+              <h3>Max Super Speciality Hospital</h3>
+              <p>Speciality: General Surgery, Pediatrics, Critical Care</p>
+              <p>Contact: +91 11223 44556</p>
+            </div>
+          </div>
+          <div class="hospital-card">
+            <img src="https://images.unsplash.com/photo-1583486077554-6956d1a2191f" alt="Sunshine Hospital" />
+            <div class="hospital-info">
+              <h3>Sunshine Hospital</h3>
+              <p>Speciality: Emergency, Maternity, Surgery</p>
+              <p>Contact: +91 99887 66554</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hospital-title" style="margin-top:35px;font-size:1.5em;">Doctors at Vadlamudi Hospitals</div>
+      <div class="doctor-gallery" id="doctorGalleryHM">
+        <div class="doctor-card">
+          <img src="https://i.imgur.com/EsAvaCe.jpg" alt="Dr. Satya Kumar" />
+          <div class="doctor-info">
+            <h4>Dr. Satya Kumar</h4>
+            <strong>Specialization:</strong> Cardiologist<br />
+            <span>20+ years experience, Apollo Guntur, heart specialist.</span>
+          </div>
+        </div>
+        <div class="doctor-card">
+          <img src="https://i.imgur.com/Gw9aZwD.jpg" alt="Dr. Meena Patnaik" />
+          <div class="doctor-info">
+            <h4>Dr. Meena Patnaik</h4>
+            <strong>Specialization:</strong> Pediatrician<br />
+            <span>MBBS, MD, Rainbow Hospitals, Child health expert.</span>
+          </div>
+        </div>
+        <div class="doctor-card">
+          <img src="https://i.imgur.com/4h9FvVk.jpg" alt="Dr. Rajeev Singh" />
+          <div class="doctor-info">
+            <h4>Dr. Rajeev Singh</h4>
+            <strong>Specialization:</strong> Orthopedic Surgeon<br />
+            <span>14+ years, AIIMS alumni, sports injury specialist.</span>
+          </div>
+        </div>
+        <div class="doctor-card">
+          <img src="https://i.imgur.com/U4ZdTCR.jpg" alt="Dr. Asha Reddy" />
+          <div class="doctor-info">
+            <h4>Dr. Asha Reddy</h4>
+            <strong>Specialization:</strong> Dermatologist<br />
+            <span>10+ years, skin disorder expert, author.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="emergency-section" style="display:none;">
+      <h2 style="color:#d92a2a;margin-top:0;">Emergency Contacts & Services</h2>
+      <div class="emergency-section-info">
+        <strong>Ambulance:</strong> 108<br />
+        <strong>Fire:</strong> 101<br />
+        <strong>Police:</strong> 100<br />
+        <strong>Nearest Hospital:</strong> Vadlamudi Hospitals<br />
+        <strong>Emergency Doctors:</strong> Dr. Satya, Dr. Meena
+      </div>
+      <img src="https://images.unsplash.com/photo-1549924231-f129b911e442" class="emergency-image" />
+    </section>
+  </main>
+</div>
+
+<script>
+  // Switch to hospital page after login
+  const loginPage = document.getElementById('loginPage');
+  const hospitalPage = document.getElementById('hospitalPage');
+  const loginForm = document.getElementById('loginForm');
+
+  loginForm.onsubmit = function(e) {
+    e.preventDefault();
+    const name = document.getElementById('loginName').value.trim();
+    const mobile = document.getElementById('loginMobile').value.trim();
+    if(name && mobile) {
+      // Hide login and background
+      loginPage.style.display = 'none';
+      document.getElementById('backgroundContent').style.display = 'none';
+      // Show hospital management page
+      hospitalPage.style.display = 'block';
+      // Initialize with home active
+      showHospitalSection('home');
+    } else {
+      alert('Please enter both Name and Mobile Number.');
+    }
+  }
+
+  function showHospitalSection(section) {
+    // Hide all sections
+    document.querySelectorAll('#hospitalPage main section').forEach(s => s.style.display = 'none');
+    // Show requested
+    const sec = document.getElementById(section + '-section');
+    if(sec) sec.style.display = 'block';
+
+    // Update nav button active state
+    document.querySelectorAll('#hospitalPage .nav-btn').forEach(btn => btn.classList.remove('active'));
+    if(section==='home') document.getElementById('homeBtnHM').classList.add('active');
+    else if(section==='hospitals') document.getElementById('hospitalsBtnHM').classList.add('active');
+    else if(section==='emergency') document.getElementById('emergencyBtnHM').classList.add('active');
+  }
+  // Hospital page nav buttons
+  document.getElementById('homeBtnHM').onclick = () => showHospitalSection('home');
+  document.getElementById('hospitalsBtnHM').onclick = () => showHospitalSection('hospitals');
+  document.getElementById('emergencyBtnHM').onclick = () => showHospitalSection('emergency');
+
+  // Doctor zoom on hospital page
+  const gallery = document.getElementById('doctorGalleryHM');
+  gallery.querySelectorAll('.doctor-card').forEach(card => {
+    card.onclick = e => {
+      if(!card.classList.contains('zoomed')){
+        gallery.querySelectorAll('.doctor-card').forEach(c => c.classList.remove('zoomed'));
+        card.classList.add('zoomed');
+      } else {
+        card.classList.remove('zoomed');
+      }
+      e.stopPropagation();
+    }
+  });
+  document.body.onclick = () => {
+    gallery.querySelectorAll('.doctor-card.zoomed').forEach(c => c.classList.remove('zoomed'));
+  }
+  gallery.onclick = (e) => e.stopPropagation();
+</script>
+</body>
+</html>
